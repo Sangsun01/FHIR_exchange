@@ -1,7 +1,7 @@
 {
   "resourceType": "StructureDefinition",
   "id": "patient-age",
-  "url": "https://meditrix-code.github.io/FHIR_Definition/StructureDefinition-patient-age.json",
+  "url": "https://github.com/Sangsun01/FHIR_exchange/blob/main/abase.json",
   "version": "1.0.0",
   "name": "PatientAgeExtension",
   "title": "Patient Age Extension",
@@ -21,12 +21,15 @@
       "expression": "Patient"
     }
   ],
-  "differential" :{
-    "element":[
-     { "id" :"Extension.url",
-       "path" : "Extension.url",
-       "fixedUri": "https://meditrix-code.github.io/FHIR_Definition/StructureDefinition-patient-age.json"
-     }]},
+  "differential": {
+    "element": [
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "https://meditrix-code.github.io/FHIR_Definition/StructureDefinition-patient-age.json"
+      }
+    ]
+  },
   "snapshot": {
     "element": [
       {
@@ -36,10 +39,10 @@
         "definition": "Represents the patient's age as an Age data type.",
         "min": 0,
         "max": "1",
-        "base" :{
-          "path" : "Element.id",
-          "min" : 0,
-          "max" : "1"
+        "base": {
+          "path": "Element.id",
+          "min": 0,
+          "max": "1"
         }
       },
       {
@@ -51,25 +54,29 @@
         "max": "1",
         "type": [
           {
-            "extension" : [{
-                   "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type",
-                   "valueUrl" : "uri"
-          }],
-          "code" : "http://hl7.org/fhirpath/System.String"
-        }],
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type",
+                "valueUrl": "uri"
+              }
+            ],
+            "code": "http://hl7.org/fhirpath/System.String"
+          }
+        ],
         "fixedUri": "https://meditrix-code.github.io/FHIR_Definition/StructureDefinition-patient-age.json",
-        "base" : {
-          "path" : "Extension.url",
-          "min" : 1,
-          "max" : "1"
+        "base": {
+          "path": "Extension.url",
+          "min": 1,
+          "max": "1"
         },
-        "isModifier" : false,
-        "isSummary" : false,
-        "mapping" : [
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
           {
-            "identity" : "rim",
-            "map" : "N/A"
-          }]
+            "identity": "rim",
+            "map": "N/A"
+          }
+        ]
       },
       {
         "id": "Extension.valueAge",
@@ -83,10 +90,10 @@
             "code": "Age"
           }
         ],
-        "base" : {
-          "path" : "System.int",
-          "min" : 0,
-          "max" : "*"
+        "base": {
+          "path": "System.int",
+          "min": 0,
+          "max": "*"
         }
       }
     ]
