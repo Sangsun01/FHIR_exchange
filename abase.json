@@ -1,0 +1,94 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "patient-age",
+  "url": "https://meditrix-code.github.io/FHIR_Definition/StructureDefinition-patient-age.json",
+  "version": "1.0.0",
+  "name": "PatientAgeExtension",
+  "title": "Patient Age Extension",
+  "status": "active",
+  "date": "2025-10-29",
+  "publisher": "Meditrix",
+  "description": "An extension to represent the patient's age using the Age data type.",
+  "fhirVersion": "5.0.0",
+  "kind": "complex-type",
+  "abstract": false,
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "context": [
+    {
+      "type": "element",
+      "expression": "Patient"
+    }
+  ],
+  "differential" :{
+    "element":[
+     { "id" :"Extension.url",
+       "path" : "Extension.url",
+       "fixedUri": "https://meditrix-code.github.io/FHIR_Definition/StructureDefinition-patient-age.json"
+     }]},
+  "snapshot": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Patient age",
+        "definition": "Represents the patient's age as an Age data type.",
+        "min": 0,
+        "max": "1",
+        "base" :{
+          "path" : "Element.id",
+          "min" : 0,
+          "max" : "1"
+        }
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "short": "Extension canonical URL",
+        "definition": "The fixed canonical URL that identifies this extension definition.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "extension" : [{
+                   "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type",
+                   "valueUrl" : "uri"
+          }],
+          "code" : "http://hl7.org/fhirpath/System.String"
+        }],
+        "fixedUri": "https://meditrix-code.github.io/FHIR_Definition/StructureDefinition-patient-age.json",
+        "base" : {
+          "path" : "Extension.url",
+          "min" : 1,
+          "max" : "1"
+        },
+        "isModifier" : false,
+        "isSummary" : false,
+        "mapping" : [
+          {
+            "identity" : "rim",
+            "map" : "N/A"
+          }]
+      },
+      {
+        "id": "Extension.valueAge",
+        "path": "Extension.valueAge",
+        "short": "The patient's age in years.",
+        "definition": "Age value of the patient expressed as a FHIR Age data type.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Age"
+          }
+        ],
+        "base" : {
+          "path" : "System.int",
+          "min" : 0,
+          "max" : "*"
+        }
+      }
+    ]
+  }
+}
